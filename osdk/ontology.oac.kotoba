@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5811
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bookpublishingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5811")
+  (:iri-base "https://itonami.cloud/ns/book-publishing-operations#")
+
+  (class :book-publishing-operations/BookTitle
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/title :book-publishing-operations/isbn :book-publishing-operations/authorName :book-publishing-operations/isVerified :book-publishing-operations/registeredAt])
+    (:invariant "A proposal for any book title may only commit or escalate if the target title exists AND is registered/verified in the store.")
+    (:meaning "HARD governor check — title verification gate"))
+
+  (class :book-publishing-operations/ProductionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/recordType :book-publishing-operations/quantity :book-publishing-operations/loggedAt :book-publishing-operations/isApproved])
+    (:invariant "Any operation with an effect other than :propose is permanently rejected by the Governor.")
+    (:meaning "HARD governor check — effect restriction"))
+
+  (class :book-publishing-operations/ProductionOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/operationType :book-publishing-operations/scheduledDate :book-publishing-operations/estimatedCost :book-publishing-operations/isApproved])
+    (:invariant "Finalizing an editorial-content decision, a defamation/legal-risk clearance decision, and a rights/licensing grant decision are permanently")
+    (:meaning "HARD governor check — scope exclusion"))
+
+  (class :book-publishing-operations/DistributionCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/channel :book-publishing-operations/targetRegion :book-publishing-operations/shippedQuantity :book-publishing-operations/isApproved])
+    (:invariant "Operations are gated by rollout phase: Phase 0 is read-only, Phase 1 allows production-record logging only, Phase 2 adds scheduling and dist")
+    (:meaning "Phase gating — rollout progression"))
+
+  (class :book-publishing-operations/ContentConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/concernType :book-publishing-operations/severity :book-publishing-operations/raisedAt :book-publishing-operations/isResolved])
+    (:invariant "The Governor earns advisor trust through structured oversight following the pipeline: proposal → advise → govern → decide → commit|hold|esca")
+    (:meaning "Governor trust model"))
+
+  (class :book-publishing-operations/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:book-publishing-operations/DomainGovernedArtifact])
+    (:primary-key :book-publishing-operations/entityId)
+    (:required [:book-publishing-operations/entityId :book-publishing-operations/decisionOutcome :book-publishing-operations/confidenceScore :book-publishing-operations/decidedAt :book-publishing-operations/governorPhase])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A decision record produced by the Governor after structured oversight of a proposal."))
+
+  (relation :book-publishing-operations/titleHasProductionRecords
+    (:from :book-publishing-operations/BookTitle)
+    (:to :book-publishing-operations/ProductionRecord)
+    (:foreign-key :book-publishing-operations/entityId))
+
+  (relation :book-publishing-operations/titleHasProductionOperations
+    (:from :book-publishing-operations/BookTitle)
+    (:to :book-publishing-operations/ProductionOperation)
+    (:foreign-key :book-publishing-operations/entityId))
+
+  (relation :book-publishing-operations/titleHasDistributionCoordination
+    (:from :book-publishing-operations/BookTitle)
+    (:to :book-publishing-operations/DistributionCoordination)
+    (:foreign-key :book-publishing-operations/entityId))
+
+  (relation :book-publishing-operations/titleHasContentConcernFlags
+    (:from :book-publishing-operations/BookTitle)
+    (:to :book-publishing-operations/ContentConcernFlag)
+    (:foreign-key :book-publishing-operations/entityId))
+
+  (relation :book-publishing-operations/proposalYieldsGovernanceDecision
+    (:from :book-publishing-operations/ProductionRecord)
+    (:to :book-publishing-operations/GovernanceDecision)
+    (:foreign-key :book-publishing-operations/entityId))
+
+  (action :book-publishing-operations/log-production-record
+    (:target :book-publishing-operations/ProductionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new book production event against a verified title. Approval-gated under Phase 1."))
+
+  (action :book-publishing-operations/schedule-production-operation
+    (:target :book-publishing-operations/ProductionOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a production operation for a book title. Approval-gated under Phase 2."))
+
+  (action :book-publishing-operations/coordinate-distribution
+    (:target :book-publishing-operations/DistributionCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate distribution coordination for a book title to a target channel and region. Approval-gated under Phase 2."))
+
+  (action :book-publishing-operations/flag-content-concern
+    (:target :book-publishing-operations/ContentConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a content concern flag on a book title for editorial review."))
+
+  (action :book-publishing-operations/verify-book-title
+    (:target :book-publishing-operations/BookTitle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a book title as registered and verified in the store, satisfying the HARD governor check."))
+
+  (action :book-publishing-operations/record-governance-decision
+    (:target :book-publishing-operations/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the Governor's decision (commit, hold, or escalate) on a proposal after structured oversight."))
+
+)
