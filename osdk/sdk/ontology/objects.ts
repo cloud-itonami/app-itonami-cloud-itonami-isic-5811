@@ -1,6 +1,6 @@
-export { BookTitle } from './objects/BookTitle.js';
-export { ContentConcernFlag } from './objects/ContentConcernFlag.js';
-export { DistributionCoordination } from './objects/DistributionCoordination.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { ProductionOperation } from './objects/ProductionOperation.js';
-export { ProductionRecord } from './objects/ProductionRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5811ConceptNode } from './objects/Isic5811ConceptNode.js';
+export { Isic5811CrosswalkEdge } from './objects/Isic5811CrosswalkEdge.js';
+export { Isic5811Receipt } from './objects/Isic5811Receipt.js';
+export { Isic5811SchemeEntry } from './objects/Isic5811SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

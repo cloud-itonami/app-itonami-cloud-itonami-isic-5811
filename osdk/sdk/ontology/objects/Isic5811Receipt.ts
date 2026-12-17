@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BookTitle } from './BookTitle.js';
+import type { Isic5811SchemeEntry } from './Isic5811SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DistributionCoordination {
+export namespace Isic5811Receipt {
   export type PropertyKeys =
-    | 'channel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'shippedQuantity'
-    | 'targetRegion'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly title: $SingleLinkAccessor<BookTitle>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5811SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Channel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace DistributionCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace DistributionCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippedQuantity'
+     *   display name: 'ReceiptId'
      */
-    readonly shippedQuantity: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetRegion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetRegion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace DistributionCoordination {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DistributionCoordination, DistributionCoordination.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5811Receipt, Isic5811Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DistributionCoordination.Props = keyof DistributionCoordination.Props,
-  > = $Osdk.Instance<DistributionCoordination, OPTIONS, K>;
+    K extends keyof Isic5811Receipt.Props = keyof Isic5811Receipt.Props,
+  > = $Osdk.Instance<Isic5811Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DistributionCoordination.Props = keyof DistributionCoordination.Props,
+    K extends keyof Isic5811Receipt.Props = keyof Isic5811Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DistributionCoordination extends $ObjectTypeDefinition {
+export interface Isic5811Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DistributionCoordination';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5811Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DistributionCoordination.ObjectSet;
-    props: DistributionCoordination.Props;
-    linksType: DistributionCoordination.Links;
-    strictProps: DistributionCoordination.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DistributionCoordination';
-    description: 'A coordination record for distributing a book title to retail or wholesale channels.';
-    displayName: 'Distribution Coordination';
+    objectSet: Isic5811Receipt.ObjectSet;
+    props: Isic5811Receipt.Props;
+    linksType: Isic5811Receipt.Links;
+    strictProps: Isic5811Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5811Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5811.';
+    displayName: 'ISIC-5811 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface DistributionCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      title: $ObjectMetadata.Link<BookTitle, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5811SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Channel'
+       *   display name: 'CanonicalTargetId'
        */
-      channel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface DistributionCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface DistributionCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippedQuantity'
+       *   display name: 'ReceiptId'
        */
-      shippedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetRegion'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface DistributionCoordination extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DistributionCoordination';
+    rid: 'ri.Isic5811Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DistributionCoordination = {
+export const Isic5811Receipt = {
   type: 'object',
-  apiName: 'DistributionCoordination',
+  apiName: 'Isic5811Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DistributionCoordination',
+    rid: 'ri.Isic5811Receipt',
   },
-} satisfies DistributionCoordination & { internalDoNotUseMetadata: { rid: string } } as DistributionCoordination;
+} satisfies Isic5811Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5811Receipt;
